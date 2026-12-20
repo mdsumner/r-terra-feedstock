@@ -1,0 +1,31 @@
+Use std::numeric_limits<>::quiet_NaN() instead of NAN in constexpr
+
+UCRT defines NAN as (-(float)(INFINITY * 0.0F)) with INFINITY an
+overflowing product, which clang does not accept as a constant expression.
+
+--- a/src/NA.h	2026-12-20 18:23:53.941939246 +0000
++++ b/src/NA.h	2026-12-20 18:23:53.957729770 +0000
+@@ -22,7 +22,7 @@
+ template <class T> 
+ class NA {
+   public:
+-    static constexpr T value = std::is_floating_point<T>::value ? NAN : std::numeric_limits<T>::min();
++    static constexpr T value = std::is_floating_point<T>::value ? std::numeric_limits<double>::quiet_NaN() : std::numeric_limits<T>::min();
+ };
+ 
+ // bool has no NA
+@@ -86,12 +86,12 @@
+ 
+ class NA_double {
+ public:
+-    static constexpr double value = NAN;
++    static constexpr double value = std::numeric_limits<double>::quiet_NaN();
+ };
+ 
+ class NA_float {
+ public:
+-    static constexpr float value = NAN;
++    static constexpr float value = std::numeric_limits<float>::quiet_NaN();
+ };
+ 
+ 
