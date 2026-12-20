@@ -20,7 +20,7 @@ source:
   - url:  # [win]
       - {{ cran_mirror }}/src/contrib/Rcpp_1.1.2.tar.gz  # [win]
       - {{ cran_mirror }}/src/contrib/Archive/Rcpp/Rcpp_1.1.2.tar.gz  # [win]
-    sha256: b0d5892eb89e10f8d3d5a857f1a17f2fba0f78324768ac7852ecbd6d7978dbee   # [win]
+    sha256: 2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3   # [win]
     folder: rcpp_src  # [win]
 
 build:
