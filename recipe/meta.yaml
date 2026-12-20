@@ -6,16 +6,20 @@ package:
   version: "{{ version|replace('-', '_') }}"
 
 source:
-  url:
-    - {{ cran_mirror }}/src/contrib/terra_{{ version }}.tar.gz
-    - {{ cran_mirror }}/src/contrib/Archive/terra/terra_{{ version }}.tar.gz
-  sha256: 377472faea33107c727f6e137f4df2d9f2e7112eef696250305ae51642c609aa
-  patches:
-    # Makevars.ucrt: link conda-forge's GDAL/GEOS/PROJ directly instead of the
-    # RTools static list or the MSVC-style gdal.pc (as r-sf and r-vapour do).
-    - patches/0001-link-conda-forge-gdal-geos-proj-on-windows.patch
-    # clang rejects UCRT's NAN macro in a constant expression.
-    - patches/0002-constexpr-quiet-nan.patch
+  - url:
+      - {{ cran_mirror }}/src/contrib/terra_{{ version }}.tar.gz
+      - {{ cran_mirror }}/src/contrib/Archive/terra/terra_{{ version }}.tar.gz
+    sha256: 377472faea33107c727f6e137f4df2d9f2e7112eef696250305ae51642c609aa
+    patches:
+      # Makevars.ucrt: link conda-forge's GDAL/GEOS/PROJ directly instead of the
+      # RTools static list or the MSVC-style gdal.pc (as r-sf and r-vapour do).
+      - patches/0001-link-conda-forge-gdal-geos-proj-on-windows.patch
+      # clang rejects UCRT's NAN macro in a constant expression.
+      - patches/0002-constexpr-quiet-nan.patch
+  # PROBE ONLY, do not merge: Rcpp source, rebuilt with r_clang in bld.bat
+  - git_url: https://github.com/cran/Rcpp  # [win]
+    git_rev: 1.1.2  # [win]
+    folder: rcpp_src  # [win]
 
 build:
   skip: true  # [ppc64le]
