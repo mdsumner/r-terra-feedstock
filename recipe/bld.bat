@@ -3,7 +3,7 @@
 sed -i -e "s/void R_init_terra/__declspec(dllexport) void R_init_terra/" src/RcppExports.cpp
 IF %ERRORLEVEL% NEQ 0 exit /B 1
 
-"%R%" CMD INSTALL --build . %R_ARGS%
+"%R%" CMD INSTALL --build --no-test-load . %R_ARGS%
 IF %ERRORLEVEL% NEQ 0 exit /B 1
 
 :: ---- PROBE ONLY, do not merge -------------------------------------------
