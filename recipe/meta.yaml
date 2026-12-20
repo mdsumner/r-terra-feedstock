@@ -17,8 +17,10 @@ source:
       # clang rejects UCRT's NAN macro in a constant expression.
       - patches/0002-constexpr-quiet-nan.patch
   # PROBE ONLY, do not merge: Rcpp source, rebuilt with r_clang in bld.bat
-  - git_url: https://github.com/cran/Rcpp  # [win]
-    git_rev: 1.1.2  # [win]
+  - url:  # [win]
+      - {{ cran_mirror }}/src/contrib/Rcpp_1.1.2.tar.gz  # [win]
+      - {{ cran_mirror }}/src/contrib/Archive/Rcpp/Rcpp_1.1.2.tar.gz  # [win]
+    sha256: b0d5892eb89e10f8d3d5a857f1a17f2fba0f78324768ac7852ecbd6d7978dbee   # [win]
     folder: rcpp_src  # [win]
 
 build:
