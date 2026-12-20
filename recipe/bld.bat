@@ -15,6 +15,9 @@ echo PROBE 1: load terra with the channel's MinGW-built Rcpp
 echo PROBE 1 exit code %ERRORLEVEL%
 
 echo PROBE 2: load terra with Rcpp rebuilt by r_clang in a private library
+sed -i -e "s|^#include <unistd.h>.*|#include <io.h>\n#define open _open\n#define read _read\n#define close _close|" "%SRC_DIR%\rcpp_src\src\date.cpp"
+sed -i -e "s|#if ! (defined(__MINGW32__)|#if ! (defined(_WIN32) \|\| defined(__MINGW32__)|" "%SRC_DIR%\rcpp_src\src\date.cpp"
+sed -i -e "s/extern \"C\" void R_init_Rcpp/extern \"C\" __declspec(dllexport) void R_init_Rcpp/" "%SRC_DIR%\rcpp_src\src\rcpp_init.cpp"
 mkdir "%SRC_DIR%\rcpp_lib"
 "%R%" CMD INSTALL --no-test-load -l "%SRC_DIR%\rcpp_lib" "%SRC_DIR%\rcpp_src"
 set "R_LIBS=%SRC_DIR%\rcpp_lib"
